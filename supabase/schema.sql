@@ -176,3 +176,20 @@ grant select, update on public.profiles to authenticated;
 grant select on public.vaults, public.vault_members to authenticated;
 grant select, insert, update, delete on public.transactions to authenticated;
 grant execute on function public.my_vault() to authenticated;
+
+-- ---------------------------------------------------------------- Account deletion (required by Google Play)
+create or replace function public.delete_my_account() returns void
+language plpgsql security definer set search_path = public as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then raise exception 'not authenticated'; end if;
+  -- hand shared vaults over to the partner so deleting one account does not delete the other person's vault
+  update public.vaults v set created_by = (
+    select m.user_id from public.vault_members m where m.vault_id = v.id and m.user_id <> me limit 1
+  )
+  where v.created_by = me and exists (select 1 from public.vault_members m where m.vault_id = v.id and m.user_id <> me);
+  -- removing the auth user cascades to profile, memberships, transactions and any vault left without members
+  delete from auth.users where id = me;
+end $$;
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;
