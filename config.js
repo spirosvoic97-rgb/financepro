@@ -6,10 +6,3 @@ window.FINANCEPRO_CONFIG = {
   supabaseUrl: 'https://uklulobwmzbrdwoyvolc.supabase.co',
   supabaseAnonKey: 'sb_publishable_AjGQakIKpOamCRefUiiAXw_qLE4Z1tj'
 };
-
-// Google sign-in is not enabled yet: hide its button and the "or" divider.
-(function () {
-  var s = document.createElement('style');
-  s.textContent = '[data-act="google"],[data-act="google"]+.divider{display:none!important}';
-  document.head.appendChild(s);
-})();
