@@ -1,5 +1,5 @@
 /* App-shell cache: the UI opens instantly and offline. Data requests (Supabase) always go to the network. */
-const CACHE = 'financepro-v2.1.0';
+const CACHE = 'financepro-v2.2.0';
 const SHELL = ['./', 'index.html', 'config.js', 'css/app.css', 'js/i18n.js', 'js/data.js', 'js/charts.js', 'js/stores.js', 'js/app.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
