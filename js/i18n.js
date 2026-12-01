@@ -46,7 +46,7 @@ FP.STR = {
     search: 'Αναζήτηση', all: 'Όλες', filterIncome: 'Έσοδα', filterExpense: 'Έξοδα',
     resultsCount: '{n} κινήσεις', noResults: 'Δεν βρέθηκαν κινήσεις.',
 
-    insights: 'Ανάλυση', byCategory: 'Ανά κατηγορία', sixMonths: 'Τελευταίοι 6 μήνες',
+    insights: 'Ανάλυση', byCategory: 'Ανά κατηγορία', sixMonths: 'Τελευταίοι 6 μήνες', incVsExp: 'Έσοδα vs έξοδα', details: 'Αναλυτικά',
     savingsRate: 'Ποσοστό αποταμίευσης', avgDaily: 'Μέσο έξοδο / ημέρα', biggest: 'Μεγαλύτερο έξοδο',
     noData: 'Δεν υπάρχουν έξοδα αυτόν τον μήνα.', vsPrev: 'vs προηγ.',
 
@@ -126,7 +126,7 @@ FP.STR = {
     search: 'Search', all: 'All', filterIncome: 'Income', filterExpense: 'Expenses',
     resultsCount: '{n} transactions', noResults: 'No transactions found.',
 
-    insights: 'Insights', byCategory: 'By category', sixMonths: 'Last 6 months',
+    insights: 'Insights', byCategory: 'By category', sixMonths: 'Last 6 months', incVsExp: 'Income vs expenses', details: 'Details',
     savingsRate: 'Savings rate', avgDaily: 'Avg. spend / day', biggest: 'Biggest expense',
     noData: 'No expenses this month.', vsPrev: 'vs prev.',
 

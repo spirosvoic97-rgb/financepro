@@ -187,6 +187,13 @@
       <div class="legend"><span><i style="background:var(--accent)"></i>${FP.monthName(FP.monthIdx(ym))}</span><span><i style="background:var(--ink-3)"></i>${FP.monthName(FP.monthIdx(prevYm))}</span></div>
     </section>`;
 
+    const m6 = FP.A.lastMonths(all, ym, 6);
+    h += `<section class="card">
+      <div class="card-head"><h3>${t('incVsExp')}</h3><button class="chip ghost" data-act="go" data-v="insights">${t('details')}</button></div>
+      <div class="chart-wrap">${FP.Charts.bars(m6, ym)}</div>
+      <div class="legend"><span><span class="dot" style="background:var(--pos)"></span>${t('income')}</span><span><span class="dot" style="background:var(--neg)"></span>${t('expenses')}</span></div>
+    </section>`;
+
     h += `<div class="row2">
       <section class="card metric">
         <div class="k">${t('safeDaily')}</div>
