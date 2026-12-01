@@ -457,7 +457,9 @@
       <div class="group">
         ${S.store.kind === 'demo' ? row('♻️', t('demoReset'), '', 'demoReset') : ''}
         ${row('↪️', `<span class="neg">${t('signOut')}</span>`, '', 'signOut')}
+        ${S.store.kind === 'demo' ? '' : row('🗑️', `<span class="neg">${t('deleteAccount')}</span>`, '', 'deleteAccount')}
       </div>
+      <p class="faint" style="text-align:center;font-size:12px;margin-top:16px"><a href="privacy.html" target="_blank" rel="noopener">${t('privacy')}</a></p>
       <p class="faint" style="text-align:center;font-size:12px;margin-top:20px">${t('version')}</p>`;
   }
 
@@ -775,6 +777,8 @@
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     },
     demoReset: async () => { await S.store.reset(); await loadData(); toast('✓'); },
+    deleteAccount: () => openSheet('confirm', { title: t('deleteAccount'), body: t('deleteConfirm'), yes: t('deleteAccountYes'), fn: async () => {
+      try { await S.store.deleteAccount(); S.user = null; S.profile = null; S.txs = []; S.chat = []; S.view = 'home'; S.auth = { mode: 'signin', err: '', info: t('deleteDone') }; render(); } catch (e) { fail(e); } } }),
     signOut: async () => { await S.store.signOut(); S.user = null; S.profile = null; S.txs = []; S.chat = []; S.view = 'home'; S.auth = { mode: 'signin', err: '', info: '' }; render(); },
     authMode: el => { S.auth = { mode: el.dataset.v, err: '', info: '' }; render(); },
     demo: async () => afterAuth(await S.store.start()),

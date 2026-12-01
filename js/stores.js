@@ -126,6 +126,7 @@ FP.DemoStore = function () {
     async signInGoogle() { return this.start(); },
     async resetPassword() { return true; },
     async signOut() { FP.safeStorage.del(KEY); db = null; },
+    async deleteAccount() { FP.safeStorage.del(KEY); db = null; },
     async reset() { db = seed(); persist(); },
     async loadAll() {
       return { profile: db.profile, txs: db.txs.map(t => ({ ...t, userName: names(t) })) };
@@ -230,6 +231,7 @@ FP.SupabaseStore = function (cfg) {
     async resetPassword(email) { must(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname })); return true; },
     async updatePassword(pw) { must(await sb.auth.updateUser({ password: pw })); },
     async signOut() { await sb.auth.signOut(); FP.safeStorage.del(CACHE); user = null; },
+    async deleteAccount() { must(await sb.rpc('delete_my_account')); try { await sb.auth.signOut(); } catch (e) { /* the user row is already gone */ } FP.safeStorage.del(CACHE); user = null; },
 
     async loadAll() {
       try {
